@@ -1,0 +1,431 @@
+/* Content Script Styles for Prompt Enhancer Extension */
+
+/* Inline Button Styles */
+.prompt-enhancer-btn {
+  position: absolute !important;
+  width: 28px !important;
+  height: 28px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  color: white !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  z-index: 10000 !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  outline: none !important;
+}
+
+.prompt-enhancer-btn:hover {
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+.prompt-enhancer-btn:active {
+  transform: scale(0.95) !important;
+}
+
+.prompt-enhancer-btn:focus {
+  outline: 2px solid #ffffff !important;
+  outline-offset: 2px !important;
+}
+
+.prompt-enhancer-btn.loading {
+  animation: pe-pulse 1.5s infinite !important;
+  cursor: wait !important;
+}
+
+.prompt-enhancer-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+
+@keyframes pe-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Loading Spinner */
+.pe-loading-spinner {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-top: 2px solid white !important;
+  border-radius: 50% !important;
+  animation: pe-spin 1s linear infinite !important;
+}
+
+@keyframes pe-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Result Overlay */
+.prompt-enhancer-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  background: rgba(0, 0, 0, 0.5) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 10001 !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  animation: pe-fade-in 0.2s ease-out !important;
+}
+
+@keyframes pe-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pe-result-card {
+  background: white !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12) !important;
+  max-width: 500px !important;
+  min-width: 400px !important;
+  max-height: 80vh !important;
+  overflow: hidden !important;
+  animation: pe-slide-in 0.3s ease-out !important;
+  margin: 20px !important;
+}
+
+@keyframes pe-slide-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pe-result-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 16px 20px !important;
+  border-bottom: 1px solid #e1e5e9 !important;
+  background: #f8f9fa !important;
+}
+
+.pe-result-header h3 {
+  margin: 0 !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #333 !important;
+}
+
+.pe-close-btn {
+  background: none !important;
+  border: none !important;
+  font-size: 24px !important;
+  color: #666 !important;
+  cursor: pointer !important;
+  padding: 4px !important;
+  border-radius: 4px !important;
+  line-height: 1 !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.pe-close-btn:hover {
+  background: #f0f0f0 !important;
+  color: #333 !important;
+}
+
+.pe-result-text {
+  padding: 20px !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: #333 !important;
+  background: white !important;
+  min-height: 80px !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  word-wrap: break-word !important;
+  white-space: pre-wrap !important;
+  margin: 0 !important;
+}
+
+.pe-actions {
+  display: flex !important;
+  gap: 12px !important;
+  padding: 16px 20px !important;
+  background: #f8f9fa !important;
+  border-top: 1px solid #e1e5e9 !important;
+}
+
+.pe-btn {
+  flex: 1 !important;
+  padding: 12px 20px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  transition: all 0.2s ease !important;
+  text-decoration: none !important;
+  outline: none !important;
+}
+
+.pe-btn:focus {
+  outline: 2px solid #1976d2 !important;
+  outline-offset: 2px !important;
+}
+
+.pe-btn-accept {
+  background: #4caf50 !important;
+  color: white !important;
+}
+
+.pe-btn-accept:hover {
+  background: #45a049 !important;
+  transform: translateY(-1px) !important;
+}
+
+.pe-btn-decline {
+  background: #f5f5f5 !important;
+  color: #666 !important;
+  border: 1px solid #ddd !important;
+}
+
+.pe-btn-decline:hover {
+  background: #eeeeee !important;
+  border-color: #ccc !important;
+  transform: translateY(-1px) !important;
+}
+
+.pe-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+}
+
+/* Toast Notifications */
+.pe-toast {
+  position: fixed !important;
+  top: 20px !important;
+  right: 20px !important;
+  background: #333 !important;
+  color: white !important;
+  padding: 12px 16px !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  z-index: 10002 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  transform: translateX(100%) !important;
+  animation: pe-slide-in-toast 0.3s ease-out forwards !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  max-width: 300px !important;
+  word-wrap: break-word !important;
+}
+
+@keyframes pe-slide-in-toast {
+  to {
+    transform: translateX(0);
+  }
+}
+
+.pe-toast-success {
+  background: #4caf50 !important;
+}
+
+.pe-toast-error {
+  background: #f44336 !important;
+}
+
+.pe-toast-warning {
+  background: #ff9800 !important;
+}
+
+.pe-toast.pe-fade-out {
+  animation: pe-fade-out-toast 0.3s ease-out forwards !important;
+}
+
+@keyframes pe-fade-out-toast {
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Platform-specific adjustments */
+
+/* LinkedIn specific styles */
+body[class*="linkedin"] .prompt-enhancer-btn,
+[data-test-id*="messaging"] .prompt-enhancer-btn {
+  right: 8px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Instagram specific styles */
+body[class*="instagram"] .prompt-enhancer-btn,
+[data-testid*="direct"] .prompt-enhancer-btn {
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Gmail specific styles */
+body[class*="gmail"] .prompt-enhancer-btn,
+[role="main"] .prompt-enhancer-btn {
+  right: 16px !important;
+  bottom: 8px !important;
+}
+
+/* WhatsApp specific styles */
+body[class*="whatsapp"] .prompt-enhancer-btn,
+[data-testid*="conversation"] .prompt-enhancer-btn {
+  right: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 600px) {
+  .pe-result-card {
+    min-width: 300px !important;
+    max-width: 90vw !important;
+    margin: 10px !important;
+  }
+  
+  .pe-result-text {
+    padding: 16px !important;
+    font-size: 14px !important;
+  }
+  
+  .pe-actions {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  
+  .pe-btn {
+    padding: 10px 16px !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .prompt-enhancer-btn {
+    border: 2px solid white !important;
+  }
+  
+  .pe-result-card {
+    border: 2px solid #333 !important;
+  }
+  
+  .pe-btn {
+    border: 2px solid currentColor !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .prompt-enhancer-btn,
+  .prompt-enhancer-overlay,
+  .pe-result-card,
+  .pe-toast,
+  .pe-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .prompt-enhancer-btn:hover,
+  .pe-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .pe-result-card {
+    background: #2d2d2d !important;
+    color: #ffffff !important;
+  }
+  
+  .pe-result-header {
+    background: #3d3d3d !important;
+    border-bottom-color: #555 !important;
+  }
+  
+  .pe-result-header h3 {
+    color: #ffffff !important;
+  }
+  
+  .pe-result-text {
+    background: #2d2d2d !important;
+    color: #ffffff !important;
+  }
+  
+  .pe-actions {
+    background: #3d3d3d !important;
+    border-top-color: #555 !important;
+  }
+  
+  .pe-btn-decline {
+    background: #444 !important;
+    color: #ccc !important;
+    border-color: #666 !important;
+  }
+  
+  .pe-btn-decline:hover {
+    background: #555 !important;
+    border-color: #777 !important;
+  }
+  
+  .pe-close-btn {
+    color: #ccc !important;
+  }
+  
+  .pe-close-btn:hover {
+    background: #555 !important;
+    color: #fff !important;
+  }
+}
+
+/* Ensure our styles take precedence over site styles */
+.prompt-enhancer-btn,
+.prompt-enhancer-overlay,
+.pe-result-card,
+.pe-result-header,
+.pe-result-text,
+.pe-actions,
+.pe-btn,
+.pe-toast {
+  all: unset !important;
+}
+
+/* Then reapply our specific styles */
+.prompt-enhancer-btn {
+  display: flex !important;
+  position: absolute !important;
+  /* ... other styles as defined above ... */
+}

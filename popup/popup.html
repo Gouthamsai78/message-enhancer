@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Enhancer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="header-content">
+        <h1 class="extension-title">
+          <span class="icon">✨</span>
+          Prompt Enhancer
+        </h1>
+        <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Open Settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Prompt Selector -->
+    <section class="prompt-section">
+      <label for="promptSelector" class="section-label">Choose Style:</label>
+      <div id="promptSelector" class="prompt-chips">
+        <!-- Prompt chips will be dynamically inserted here -->
+      </div>
+      <button id="addPromptBtn" class="add-prompt-btn" title="Add Custom Prompt">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+        </svg>
+        Add Prompt
+      </button>
+    </section>
+
+    <!-- Input Area -->
+    <section class="input-section">
+      <label for="userText" class="section-label">Your Message:</label>
+      <div class="input-container">
+        <textarea 
+          id="userText" 
+          placeholder="Type your message here..."
+          maxlength="500"
+          rows="4"
+          aria-describedby="charCount"
+        ></textarea>
+        <div class="char-counter">
+          <span id="charCount" aria-live="polite">0</span>/500
+        </div>
+      </div>
+    </section>
+
+    <!-- Action Button -->
+    <section class="action-section">
+      <button id="rephraseBtn" class="primary-btn" disabled aria-describedby="rephraseStatus">
+        <span class="btn-icon">✨</span>
+        <span class="btn-text">Rephrase</span>
+      </button>
+      <div id="rephraseStatus" class="status-text" aria-live="polite"></div>
+    </section>
+
+    <!-- Result Card -->
+    <section id="resultCard" class="result-card hidden" role="region" aria-label="Enhanced message result">
+      <div class="result-header">
+        <h3>Enhanced Message</h3>
+        <div class="result-actions-header">
+          <button id="copyBtn" class="icon-btn" title="Copy to clipboard" aria-label="Copy enhanced message">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="resultText" class="result-text" role="textbox" aria-readonly="true"></div>
+      <div class="result-meta">
+        <span id="promptUsed" class="prompt-used"></span>
+        <span id="resultStats" class="result-stats"></span>
+      </div>
+      <div class="result-actions">
+        <button id="acceptBtn" class="success-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+          Accept
+        </button>
+        <button id="declineBtn" class="secondary-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+          Try Again
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <button id="managePromptsBtn" class="text-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+        </svg>
+        Manage Prompts
+      </button>
+      <div class="footer-stats">
+        <span id="usageStats" class="usage-stats"></span>
+      </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Enhancing your message...</div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts - Load in correct order -->
+  <script src="../shared/constants.js"></script>
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

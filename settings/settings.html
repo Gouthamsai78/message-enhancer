@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Enhancer - Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <!-- Header -->
+    <header class="settings-header">
+      <div class="header-content">
+        <h1 class="page-title">
+          <span class="icon">✨</span>
+          Prompt Enhancer Settings
+        </h1>
+        <button id="closeBtn" class="close-btn" title="Close Settings">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="settings-nav">
+      <button class="nav-btn active" data-tab="prompts">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+        </svg>
+        Prompts
+      </button>
+      <button class="nav-btn" data-tab="general">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+        </svg>
+        General
+      </button>
+      <button class="nav-btn" data-tab="usage">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+        </svg>
+        Usage
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="settings-main">
+      <!-- Prompts Tab -->
+      <section id="prompts-tab" class="tab-content active">
+        <div class="section-header">
+          <h2>Manage Prompts</h2>
+          <button id="addPromptBtn" class="primary-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+            Add Prompt
+          </button>
+        </div>
+
+        <div class="prompts-list" id="promptsList">
+          <!-- Prompts will be dynamically inserted here -->
+        </div>
+
+        <!-- Add/Edit Prompt Modal -->
+        <div id="promptModal" class="modal hidden">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3 id="modalTitle">Add New Prompt</h3>
+              <button id="modalCloseBtn" class="close-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                </svg>
+              </button>
+            </div>
+            <form id="promptForm" class="modal-body">
+              <div class="form-group">
+                <label for="promptName">Prompt Name</label>
+                <input type="text" id="promptName" maxlength="50" placeholder="e.g., Professional, Friendly, Formal" required>
+                <div class="char-counter">
+                  <span id="nameCharCount">0</span>/50
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="promptInstruction">Instructions</label>
+                <textarea id="promptInstruction" rows="4" maxlength="500" placeholder="Describe how the AI should transform the text..." required></textarea>
+                <div class="char-counter">
+                  <span id="instructionCharCount">0</span>/500
+                </div>
+              </div>
+              <div class="modal-actions">
+                <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+                <button type="submit" id="saveBtn" class="primary-btn">Save Prompt</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- General Tab -->
+      <section id="general-tab" class="tab-content">
+        <div class="section-header">
+          <h2>General Settings</h2>
+        </div>
+
+        <div class="settings-group">
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Auto-inject buttons</h3>
+              <p>Automatically show enhance buttons on supported platforms</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="autoInjectToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Show tooltips</h3>
+              <p>Display helpful tooltips and guidance</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="showTooltipsToggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Maximum tokens</h3>
+              <p>Limit the length of AI responses (50-300)</p>
+            </div>
+            <div class="setting-control">
+              <input type="range" id="maxTokensSlider" min="50" max="300" value="150" step="10">
+              <span id="maxTokensValue" class="setting-value">150</span>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>Creativity level</h3>
+              <p>Control how creative vs consistent the AI responses are</p>
+            </div>
+            <div class="setting-control">
+              <input type="range" id="temperatureSlider" min="0" max="1" value="0.7" step="0.1">
+              <span id="temperatureValue" class="setting-value">0.7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>API Configuration</h3>
+          <div class="setting-item">
+            <div class="setting-info">
+              <h3>OpenRouter API Key</h3>
+              <p>Use your own API key for unlimited usage (optional)</p>
+            </div>
+            <div class="setting-control">
+              <input type="password" id="apiKeyInput" placeholder="sk-or-v1-...">
+              <button id="testApiBtn" class="secondary-btn">Test</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Data Management</h3>
+          <div class="setting-actions">
+            <button id="exportDataBtn" class="secondary-btn">Export Data</button>
+            <button id="importDataBtn" class="secondary-btn">Import Data</button>
+            <button id="clearDataBtn" class="danger-btn">Clear All Data</button>
+          </div>
+          <input type="file" id="importFileInput" accept=".json" style="display: none;">
+        </div>
+      </section>
+
+      <!-- Usage Tab -->
+      <section id="usage-tab" class="tab-content">
+        <div class="section-header">
+          <h2>Usage Statistics</h2>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-value" id="totalRephrases">0</div>
+            <div class="stat-label">Total Rephrases</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="acceptanceRate">0%</div>
+            <div class="stat-label">Acceptance Rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="favoritePrompt">-</div>
+            <div class="stat-label">Most Used Prompt</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="favoritePlatform">-</div>
+            <div class="stat-label">Most Used Platform</div>
+          </div>
+        </div>
+
+        <div class="usage-charts">
+          <div class="chart-container">
+            <h3>Platform Usage</h3>
+            <div id="platformChart" class="chart-placeholder">
+              <p>Usage data will appear here as you use the extension</p>
+            </div>
+          </div>
+          <div class="chart-container">
+            <h3>Daily Usage (Last 7 Days)</h3>
+            <div id="dailyChart" class="chart-placeholder">
+              <p>Daily usage trends will appear here</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../shared/storage.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="../shared/constants.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
